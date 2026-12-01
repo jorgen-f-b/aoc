@@ -19,8 +19,7 @@ int main(int argc, char **argv) {
 
     File_Line_Iter iter = file_line_iter_lit(file);
     while (iter_line(&iter)) {
-        char *line = str_cpy_to_cstring(iter.line);
-        uint num = parse_uint(line);
+        uint num = parse_uint(iter.line);
 
         bool found = false;
         foreach(ids, id, {
@@ -34,7 +33,6 @@ int main(int argc, char **argv) {
             ID id = { num, 1 };
             da_append(&ids, id);
         }
-        free(line);
     }
     str_free(&file);
 

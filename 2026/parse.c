@@ -1,31 +1,34 @@
 #include "base.h"
+#include "string.h"
 
 #define Parse_Make_S(T) \
-T parse_##T(char *s) { \
+T parse_##T(String s_num) { \
     T num = 0; \
     bool is_negative = false; \
-    while (*s == ' ') s += 1; \
-    if (s[0] == '-') { \
+    uint i = 0; \
+    String s = str_strip_char(s_num, ' '); \
+    if (s.data[i] == '-') { \
         is_negative = true; \
-        s += 1; \
+        i++; \
     } \
-    for (int i = 0; s[i]; i++) { \
-        if (s[i] == ' ' || s[i] == ',' || s[i] == '_') continue; \
+    while (i < s.size) { \
+        if (s.data[i] == ' ' || s.data[i] == ',' || s.data[i] == '_') continue; \
         num *= 10; \
-        num += s[i] - '0'; \
+        num += s.data[i] - '0'; \
+        i++; \
     } \
     if (is_negative) num = -num; \
     return num; \
 }
 
 #define Parse_Make_U(T) \
-T parse_##T(char *s) { \
+T parse_##T(String s_num) { \
     T num = 0; \
-    while (*s == ' ') s += 1; \
-    for (int i = 0; s[i]; i++) { \
-        if (s[i] == ' ' || s[i] == ',' || s[i] == '_') continue; \
+    String s = str_strip_char(s_num, ' '); \
+    for (uint i = 0; i < s.size; i++) { \
+        if (s.data[i] == ' ' || s.data[i] == ',' || s.data[i] == '_') continue; \
         num *= 10; \
-        num += s[i] - '0'; \
+        num += s.data[i] - '0'; \
     } \
     return num; \
 }

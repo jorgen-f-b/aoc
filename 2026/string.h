@@ -38,4 +38,21 @@ bool str_equals(String s1, String s2) {
     return true;
 }
 
+String str_strip_left_char(String s, char c) {
+    size_t start = 0;
+    while (s.data[start] == c) start++;
+    return str_view(s, start, s.size - start);
+}
+
+String str_strip_right_char(String s, char c) {
+    size_t size = s.size - 1;
+    while (s.data[size] == c) size--;
+    return str_view(s, 0, size + 1);
+}
+
+String str_strip_char(String s, char c) {
+    String stripped_left = str_strip_left_char(s, c);
+    return str_strip_right_char(stripped_left, c);
+}
+
 #endif // STRING_H
