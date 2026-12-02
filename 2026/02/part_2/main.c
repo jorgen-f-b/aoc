@@ -33,9 +33,9 @@ int main(int argc, char **argv) {
         uint index = 0;
         str_foreach_char(waypoints_optimal_order, optimal, {
             for (int i = index; i < iter.line.size; i++) {
-                if (iter.line.data[i] == optimal) {
-                    iter.line.data[i] = iter.line.data[index];
-                    iter.line.data[index] = optimal;
+                if (get(iter.line, i) == optimal) {
+                    set(iter.line, i, get(iter.line, index));
+                    set(iter.line, index, optimal);
                     index++;
                 }
             }

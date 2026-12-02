@@ -19,6 +19,14 @@ typedef struct {
     B; \
 }
 
+#ifndef get
+#define get(A, I) (A).data[I]
+#endif // get
+
+#ifndef set
+#define set(A, I, ITEM) (A).data[I] = ITEM
+#endif // set
+
 void str_free(String *s) {
     if (s->data != NULL) {
         free(s->data);

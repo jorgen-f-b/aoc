@@ -34,6 +34,14 @@ do { \
 }
 #endif // foreach
 
+#ifndef get
+#define get(A, I) (A).data[I]
+#endif // get
+
+#ifndef set
+#define set(A, I, ITEM) (A).data[I] = ITEM
+#endif // set
+
 #define QSwap_Make(N, TA, TI) \
 void N##_swap(TA *arr, int i, int j) { \
     TI tmp = arr->data[i]; \
