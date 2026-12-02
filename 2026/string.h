@@ -14,6 +14,11 @@ typedef struct {
 
 #define STRFMT "%.*s"
 
+#define str_foreach_char(S, C, B) for (size_t C##_i = 0; C##_i < (S).size; C##_i++) { \
+    char C = (S).data[C##_i]; \
+    B; \
+}
+
 void str_free(String *s) {
     if (s->data != NULL) {
         free(s->data);

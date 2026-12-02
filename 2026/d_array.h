@@ -27,10 +27,12 @@ do { \
     (A)->capacity = 0; \
 } while(0)
 
+#ifndef foreach
 #define foreach(A, I, B) for (size_t I##_i = 0; I##_i < (A).size; I##_i++) { \
     typeof((A).data[0]) I = (A).data[I##_i]; \
     B; \
 }
+#endif // foreach
 
 #define QSwap_Make(N, TA, TI) \
 void N##_swap(TA *arr, int i, int j) { \
