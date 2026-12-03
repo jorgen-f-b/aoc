@@ -29,7 +29,7 @@ bool iter_line(File_Line_Iter *iter) {
     if (iter->file_idx >= iter->file.size) return false;
 
     size_t start = iter->file_idx;
-    while (iter->file.data[++iter->file_idx] != '\n');
+    while (iter->file.data[iter->file_idx] != '\n') iter->file_idx++;
     iter->line = str_view(iter->file, start, iter->file_idx - start);
     iter->file_idx++;
 
