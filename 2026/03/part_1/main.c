@@ -36,16 +36,26 @@ int main(int argc, char **argv) {
     String file = read_entire_file(argv[1]);
 
     Maps maps = {0};
-    da_append(&maps, (Map){0});
 
     int idx = 0;
+    bool run = true;
     File_Line_Iter iter = file_line_iter_lit(file);
     while (iter_line(&iter)) {
-        if (iter.line.size == 0) {
-            idx = 0;
-            da_append(&maps, (Map){0});
+        if (str_equals(iter.line, str("---part_1---"))) {
+            run = true;
             continue;
         }
+        if (str_equals(iter.line, str("---part_2---"))) {
+            run = false;
+            continue;
+        }
+        if (!run) continue;
+
+        if (iter.line.size == 0) {
+            idx = 0;
+            continue;
+        }
+        if (idx == 0) da_append(&maps, (Map){0});
 
         Map *m = &get(maps, maps.size - 1);
         if (m->data == NULL) {

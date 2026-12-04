@@ -41,7 +41,7 @@ char *str_cpy_to_cstring(String src) {
     return dest;
 }
 
-bool str_equals(String s1, String s2) {
+bool str_equals_str_str(String s1, String s2) {
     if (s1.size != s2.size) return false;
 
     for (size_t i = 0; i < s1.size; i++) {
@@ -50,6 +50,22 @@ bool str_equals(String s1, String s2) {
 
     return true;
 }
+
+bool str_equals_str_cstr(String s1, const char *s2) {
+    size_t s2_size = strlen(s2);
+    if (s1.size != s2_size) return false;
+
+    for (size_t i = 0; i < s1.size; i++) {
+        if (s1.data[i] != s2[i]) return false;
+    }
+
+    return true;
+}
+
+#define str_equals(s1, s2) _Generic((s2), \
+    String: str_equals_str_str, \
+    char *: str_equals_str_cstr \
+)(s1, s2)
 
 String str_strip_left_char(String s, char c) {
     size_t start = 0;
